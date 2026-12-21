@@ -1,6 +1,6 @@
 # Practice plan: Python from scratch
 
-Aim for **45 to 60 minutes a day, 5 or 6 days a week**. Steady daily practice beats long weekend sessions. At that pace the whole path takes about 12 weeks; going slower is fine, skipping topics is not.
+The course has 109 small topics. Aim for **45 to 60 minutes a day, 5 or 6 days a week**, which is usually **one or two small topics a day**. At that pace you finish in about 20 weeks. Going slower is fine; skipping topics is not.
 
 ## The daily routine
 
@@ -11,64 +11,70 @@ cd ~/OneDrive/Desktop/"Github Repositories"/python_programs
 git pull
 ```
 
-Then, every day:
+Then for each small topic (example: `1_beginner/01_basics`, topic `02_variables`):
 
-1. **Read (10 min).** Open the topic's `README.md` and one program in its `examples/` folder. Read it line by line and guess what it prints.
-2. **Run and tinker (10 min).** Run the example and compare with your guess. Change a number or a word, run it again.
-
-   ```bash
-   python 1_beginner/01_basics/examples/fizzbuzz.py
-   ```
-
-3. **Exercise (20 to 30 min).** Work in the topic's `exercises/` folder. Each topic has a starter file (`ex01_basics.py`, `ex02_strings.py`, ...): replace each `pass` with your code and run it until every line says `PASS`.
+1. **Read the lesson (10 min).** Open `lessons/02_variables.py`. Read it line by line and guess what each `print` will show.
+2. **Run and tinker (10 min).** Run it and compare with your guess. Change a value, run it again.
 
    ```bash
-   python 1_beginner/01_basics/exercises/ex01_basics.py
+   python 1_beginner/01_basics/lessons/02_variables.py
    ```
 
-   When the starter file is all PASS, make your own: rewrite an example from memory, or invent a small variation, in a new file such as `exercises/my_basics_1.py`.
-4. **Check nothing broke (1 min).** From the repo root:
+3. **Solve the exercise (20 to 30 min).** Open `exercises/02_variables.py`, replace each `pass` with your own code, and run it until every line says `PASS`.
 
    ```bash
-   python -m unittest discover tests
+   python 1_beginner/01_basics/exercises/02_variables.py
    ```
 
-   It should end with `OK`.
+4. **Compare with the solution (5 min).** Only after you have a PASS, or after 15 honest minutes of being stuck, open `solutions/02_variables.py`. If it did something differently, try to understand why.
 5. **Save your progress to GitHub (2 min).**
 
    ```bash
-   git status                          # see what changed
-   git add .                           # stage everything
-   git commit -m "Day 3: finished ex01 basics"
-   git push                            # upload to GitHub
+   git status
+   git add .
+   git commit -m "Basics 02: variables"
+   git push
    ```
 
-   One commit per day gives you a visible streak on your GitHub profile and a history you can look back at.
+When you finish all the small topics in a folder, do its `exercises/review_<topic>.py`, read the complete programs in its `examples/` folder, and run all the repo's tests (they should end with `OK`):
 
-**Rules that help:** type the code yourself (no copy and paste), try for 15 minutes before looking anything up, and when you are stuck, add `print()` lines to see what your variables hold.
+```bash
+python -m unittest discover tests
+```
+
+**Rules that help:** type the code yourself (no copy and paste), try for 15 minutes before looking anything up, and when you are stuck, add `print()` lines to see what your variables hold. Extra practice files you invent go in the same `exercises/` folder, for example `exercises/my_loops_1.py`.
 
 ## Week by week
 
-| Week | Folder | Goal by the end of the week |
-|---|---|---|
-| 1 | `1_beginner/01_basics` | Write loops and if/else without looking. All of `ex01_basics.py` passes. |
-| 2 | `1_beginner/02_strings` | Slice and transform text. All of `ex02_strings.py` passes. |
-| 3 | `1_beginner/03_collections` | Choose between a list, dict and set. All of `ex03_collections.py` passes. |
-| 4 | Review + `3_advanced/11_projects` | Build project 1 (number guessing game). |
-| 5 | `2_intermediate/04_functions` | Split a problem into small functions. All of `ex04_functions.py` passes. |
-| 6 | `2_intermediate/05_algorithms` | Write a search and a sort yourself. All of `ex05_algorithms.py` passes. |
-| 7 | `2_intermediate/06_oop` | Design a class with methods. All of `ex06_oop.py` passes. |
-| 8 | `2_intermediate/07_files` | Save and load data. All of `ex07_files.py` passes. Build project 2 (to-do list). |
-| 9 | `2_intermediate/08_errors_and_modules` | Handle bad input without crashing. All of `ex08_errors_and_modules.py` passes. |
-| 10 | `3_advanced/09_automation` | Write a script that does a real chore for you. All of `ex09_automation.py` passes. |
-| 11 | `3_advanced/10_testing` | Write tests for your own code. Finish `ex10_testing.py`. |
-| 12+ | `3_advanced/11_projects` | Build projects 3 to 7, each with a test file. |
+| Week | What to do |
+|---|---|
+| 1 | `1_beginner/01_basics` topics 01 to 06 |
+| 2 | `01_basics` topics 07 to 12, then `review_basics.py` |
+| 3 | `1_beginner/02_strings` topics 01 to 08, then `review_strings.py` |
+| 4 | `1_beginner/03_collections` topics 01 to 05 |
+| 5 | `03_collections` topics 06 to 10, `review_collections.py`, then project 1 in `3_advanced/12_projects` |
+| 6 | `2_intermediate/04_functions` topics 01 to 05 |
+| 7 | `04_functions` topics 06 to 10, then `review_functions.py` |
+| 8 | `2_intermediate/05_algorithms` topics 01 to 05 |
+| 9 | `05_algorithms` topics 06 to 10, then `review_algorithms.py` |
+| 10 | `2_intermediate/06_oop` topics 01 to 06 |
+| 11 | `06_oop` topics 07 to 12, then `review_oop.py` |
+| 12 | `2_intermediate/07_files` topics 01 to 07, `review_files.py`, then project 2 |
+| 13 | `2_intermediate/08_errors_and_modules` topics 01 to 05 |
+| 14 | `08_errors_and_modules` topics 06 to 10, then `review_errors_and_modules.py` |
+| 15 | `3_advanced/09_advanced_python` topics 01 to 05 |
+| 16 | `09_advanced_python` topics 06 to 10 |
+| 17 | `3_advanced/10_automation` topics 01 to 05 |
+| 18 | `10_automation` topics 06 to 10, then `review_automation.py` |
+| 19 | `3_advanced/11_testing` topics 01 to 05 |
+| 20 | `11_testing` topics 06 to 10, `review_testing.py`, and write tests in `my_first_test.py` |
+| 21+ | Projects 3 to 7 in `3_advanced/12_projects`, each with its own test file |
 
-Every Sunday, re-solve one exercise from an earlier week in a new file without looking at your old answer. If it is hard, spend the next week's first day reviewing that topic.
+Every Sunday, re-solve one exercise from an earlier week in a new file without looking at your old answer. If it feels hard, spend the next day reviewing that topic.
 
 ## Moving on
 
-Move to the next topic when you can solve the starter exercise and one exercise of your own without help. After week 12, good next steps are: virtual environments and `pip`, `pytest`, working with web APIs (`requests`), and one area you care about, such as web apps (Flask), data (pandas) or automation.
+Move to the next small topic when your exercise passes and you could explain the solution to a friend. After the course, good next steps are one area you care about: web apps (Flask or Django), data (pandas), automation with web APIs (`requests`), or contributing to open-source projects on GitHub.
 
 ## Git cheat sheet
 

@@ -218,18 +218,18 @@ class FileAndAutomationTests(unittest.TestCase):
         self.assertEqual(m.load_json(path), data)
 
     def test_log_analyzer(self):
-        m = load("3_advanced/09_automation/examples/log_analyzer.py")
+        m = load("3_advanced/10_automation/examples/log_analyzer.py")
         levels, errors = m.analyze(m.SAMPLE)
         self.assertEqual(dict(levels), {"INFO": 3, "WARNING": 1, "ERROR": 2})
         self.assertEqual(errors["Connection to database timed out"], 2)
 
     def test_disk_usage(self):
-        m = load("3_advanced/09_automation/examples/disk_usage.py")
+        m = load("3_advanced/10_automation/examples/disk_usage.py")
         self.assertTrue(0 <= m.usage_percent(str(self.folder)) <= 100)
         self.assertEqual(m.human_readable(1536), "1.5 KB")
 
     def test_password_generator(self):
-        m = load("3_advanced/09_automation/examples/password_generator.py")
+        m = load("3_advanced/10_automation/examples/password_generator.py")
         for length in (4, 16, 40):
             password = m.generate_password(length)
             self.assertEqual(len(password), length)
@@ -241,7 +241,7 @@ class FileAndAutomationTests(unittest.TestCase):
             m.generate_password(3)
 
     def test_find_duplicates(self):
-        m = load("3_advanced/09_automation/examples/find_duplicate_files.py")
+        m = load("3_advanced/10_automation/examples/find_duplicate_files.py")
         (self.folder / "a.txt").write_text("same")
         (self.folder / "b.txt").write_text("same")
         (self.folder / "c.txt").write_text("different")
